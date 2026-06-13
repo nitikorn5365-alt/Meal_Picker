@@ -9,6 +9,7 @@ from discord.ext import commands
 
 from config import load_settings
 from database import Database
+from myserver import HealthServer
 
 EXTENSIONS = ("cogs.food", "cogs.admin", "cogs.general")
 
@@ -19,11 +20,13 @@ class FoodBot(commands.Bot):
         intents = discord.Intents.default()
         super().__init__(command_prefix="!", intents=intents, help_command=None)
         self.database = Database(self.settings.database_path)
+        self.health_server = HealthServer()
         self.started_at = time.time()
 
     async def setup_hook(self) -> None:
         await self.database.connect()
         await self.database.initialize()
+        await self.health_server.start()
 
         for extension in EXTENSIONS:
             await self.load_extension(extension)
@@ -38,6 +41,7 @@ class FoodBot(commands.Bot):
             logging.info("Synced %s global commands", len(synced))
 
     async def close(self) -> None:
+        await self.health_server.close()
         await self.database.close()
         await super().close()
 

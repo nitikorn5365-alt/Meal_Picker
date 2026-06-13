@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: meal-picker
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: SYNC_GLOBAL
+        value: "true"
+      - key: BOT_STATUS
+        value: สุ่มเมนูอร่อย ๆ 🍮
+      - key: DATABASE_PATH
+        value: data/food_bot.db

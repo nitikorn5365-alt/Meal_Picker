@@ -16,6 +16,8 @@ REQUIRED_FILES = {
     "Procfile",
     "bot.py",
     "docker-compose.yml",
+    "myserver.py",
+    "render.yaml",
     "requirements.txt",
 }
 

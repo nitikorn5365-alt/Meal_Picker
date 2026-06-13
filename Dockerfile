@@ -18,4 +18,6 @@ RUN mkdir -p /app/data && chown mealpicker:mealpicker /app/data
 
 USER mealpicker
 
+EXPOSE 10000
+
 CMD ["python", "bot.py"]

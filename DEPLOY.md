@@ -1,6 +1,6 @@
 # Deploy Meal Picker
 
-The bot is a background worker. It does not require `main.py`, `myserver.py`, a web server, or an exposed HTTP port.
+The bot normally runs as a background worker. For Render Web Services, the included `myserver.py` opens a small health-check endpoint on Render's `PORT` while the Discord bot runs in the same process.
 
 ## Required secret
 
@@ -66,6 +66,22 @@ python bot.py
 ```
 
 The included `Procfile` declares the same worker command. Configure a persistent disk mounted at the project's `data` directory when the platform uses an ephemeral filesystem.
+
+## Render Web Service
+
+The repository includes `render.yaml` and a health endpoint at `/health`.
+
+For an existing Render Web Service, use:
+
+```text
+Build Command: pip install -r requirements.txt
+Start Command: python bot.py
+Health Check Path: /health
+```
+
+Set `DISCORD_TOKEN` in Render's Environment settings. Do not add a `PORT` value manually; Render provides it automatically.
+
+The free Web Service filesystem is temporary. SQLite favorites, history, and admin changes can reset after a restart or redeploy. Persistent disks are available only on paid Render services; mount one at `/app/data` for Docker or use a managed database when persistence is required.
 
 ## Linux systemd deployment
 
