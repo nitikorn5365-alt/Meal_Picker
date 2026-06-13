@@ -1,0 +1,25 @@
+# Secret keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials.json
+secrets.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime data
+data/*
+!data/.gitkeep
+*.log
+*.zip
+
+# IDE
+.vscode/
+.idea/

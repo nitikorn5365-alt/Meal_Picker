@@ -1,0 +1,24 @@
+[Unit]
+Description=Meal Picker Discord Bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=mealpicker
+Group=mealpicker
+WorkingDirectory=/opt/meal-picker
+EnvironmentFile=/etc/meal-picker.env
+ExecStart=/opt/meal-picker/.venv/bin/python /opt/meal-picker/bot.py
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/meal-picker/data
+
+[Install]
+WantedBy=multi-user.target
